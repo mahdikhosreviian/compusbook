@@ -1,0 +1,764 @@
+/* ================================================================
+   CampusBook — foundation
+   Identity: Arctic Ice (academic world) + Midnight Emerald (book world)
+   The hero composition keeps its reference geometry; only the palette
+   is aligned with the approved brand colours.
+   ================================================================ */
+
+:root {
+  /* Arctic Ice */
+  --ice-950: #071d2b;
+  --ice-900: #0b2a3d;
+  --ice-800: #104e6f;
+  --ice-700: #176e8f;
+  --ice-600: #1e7ea0;
+  --ice-500: #4db6d6;
+  --ice-300: #a9e4f7;
+  --ice-100: #e6f8ff;
+  --ice-50: #f3fbfe;
+
+  /* Midnight Emerald */
+  --emerald-950: #04140e;
+  --emerald-900: #071d16;
+  --emerald-800: #0e3b2e;
+  --emerald-700: #174d38;
+  --emerald-600: #2e7d5b;
+  --emerald-500: #5ebe97;
+  --emerald-300: #9fe3c6;
+  --emerald-100: #d6f7e8;
+  --emerald-50: #effcf6;
+
+  /* neutral surfaces */
+  --paper: #ffffff;
+  --paper-soft: #f8fcfe;
+  --paper-tint: #edf7fb;
+  --ink: #0b2533;
+  --ink-soft: #2f4a58;
+  --ink-mute: #5d7583;
+  --ink-faint: #8799a3;
+  --line: rgba(11, 42, 61, 0.1);
+  --line-strong: rgba(11, 42, 61, 0.18);
+  --line-ice: rgba(30, 126, 160, 0.24);
+
+  --surface: #ffffff;
+  --surface-2: #f6fbfd;
+  --surface-3: #eaf5f9;
+  --glass: rgba(247, 252, 254, 0.78);
+  --glass-strong: rgba(249, 253, 255, 0.94);
+  --glass-dark: rgba(7, 29, 43, 0.72);
+
+  --shadow-xs: 0 2px 8px rgba(7, 29, 43, 0.05);
+  --shadow-soft: 0 12px 32px rgba(7, 29, 43, 0.09);
+  --shadow-lift: 0 24px 60px rgba(7, 29, 43, 0.16);
+  --shadow-ice: 0 16px 42px rgba(30, 126, 160, 0.24);
+  --shadow-emerald: 0 18px 46px rgba(4, 20, 14, 0.32);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --header-height: 82px;
+  --page-max: 1360px;
+  --font:
+    "Vazirmatn Variable", "Vazirmatn", "IRANSansX", "IRANSans", "Shabnam",
+    "Segoe UI", Tahoma, sans-serif;
+  --font-display:
+    "Vazirmatn Variable", "Vazirmatn", "IRANSansX", "Shabnam", "Segoe UI",
+    Tahoma, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.75;
+  background:
+    radial-gradient(120% 70% at 82% -10%, rgba(169, 228, 247, 0.32), transparent 60%),
+    radial-gradient(90% 60% at 5% 10%, rgba(230, 248, 255, 0.7), transparent 55%),
+    linear-gradient(180deg, #f8fcfe 0%, #f3fafc 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ice-600);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(77, 182, 214, 0.32);
+  color: var(--ice-950);
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 16px;
+  top: -80px;
+  z-index: 200;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--ice-900);
+  color: #fff;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* dark emerald world scope */
+.world-emerald {
+  --world-bg: var(--emerald-900);
+  --world-ink: var(--emerald-100);
+  --world-mute: rgba(214, 247, 232, 0.66);
+  --world-line: rgba(94, 190, 151, 0.18);
+  --world-accent: var(--emerald-500);
+  color: var(--world-ink);
+  background:
+    radial-gradient(90% 60% at 15% 0%, rgba(23, 77, 56, 0.7), transparent 58%),
+    radial-gradient(70% 50% at 100% 20%, rgba(46, 125, 91, 0.35), transparent 60%),
+    linear-gradient(180deg, #071d16 0%, #051711 100%);
+}
+
+/* ================================================================
+   Hero — the preserved reference composition, Arctic Ice palette
+   Geometry, sizes, positions and motion are unchanged.
+   ================================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      48% 40% at 50% 35%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    radial-gradient(
+      15% 13% at 50% 62%,
+      rgba(77, 182, 214, 0.24) 0%,
+      rgba(77, 182, 214, 0) 70%
+    ),
+    radial-gradient(
+      54% 38% at 50% 64%,
+      rgba(169, 228, 247, 0.4) 0%,
+      rgba(169, 228, 247, 0) 74%
+    ),
+    radial-gradient(
+      46% 6% at 47% 61%,
+      rgba(11, 42, 61, 0) 0%,
+      rgba(11, 42, 61, 0) 12%,
+      rgba(11, 42, 61, 0.16) 32%,
+      rgba(11, 42, 61, 0) 78%
+    ),
+    radial-gradient(
+      70% 24% at 50% 57%,
+      rgba(30, 126, 160, 0.08) 0%,
+      rgba(30, 126, 160, 0) 78%
+    ),
+    radial-gradient(
+      70% 62% at 8% 4%,
+      rgba(214, 247, 232, 0.34) 0%,
+      rgba(214, 247, 232, 0) 70%
+    ),
+    linear-gradient(180deg, #f2fbfe 0%, #f8fdfe 55%, #f9fdfe 100%);
+}
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.hero__stage:active {
+  cursor: grabbing;
+}
+
+.hero__stage:focus-visible {
+  outline: 2px solid var(--ice-600);
+  outline-offset: -4px;
+}
+
+.hero__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* blurred book stacks framing the composition (reference image) */
+.hero__stack {
+  position: absolute;
+  bottom: 30px;
+  width: 330px;
+  height: 250px;
+  filter: blur(4.5px);
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero__stack--start {
+  left: -56px;
+}
+
+.hero__stack--end {
+  right: -55px;
+  bottom: 30px;
+  width: 330px;
+  height: 300px;
+}
+
+.hero__stack span {
+  position: absolute;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  box-shadow: 0 18px 38px rgba(7, 29, 43, 0.22);
+}
+
+/* soft shadow that the pile casts on the glossy floor */
+.hero__stack::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -14%;
+  bottom: -13%;
+  height: 34%;
+  border-radius: 50%;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 42, 61, 0.28) 0%,
+    rgba(11, 42, 61, 0.14) 46%,
+    rgba(11, 42, 61, 0) 74%
+  );
+  filter: blur(14px);
+}
+
+/* left pile: two lying books + two standing books */
+.hero__stack--start span:nth-child(1) {
+  left: 0;
+  width: 74%;
+  height: 24%;
+  bottom: 14%;
+  transform: rotate(-6deg);
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0 6px,
+      rgba(90, 66, 42, 0.18) 6px 7px
+    ),
+    linear-gradient(180deg, #0b2a3d 0 20%, #f1ecdd 20% 78%, #083041 78% 100%);
+}
+
+.hero__stack--start span:nth-child(2) {
+  left: 4%;
+  width: 70%;
+  height: 21%;
+  bottom: 33%;
+  transform: rotate(1.5deg);
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0 6px,
+      rgba(90, 66, 42, 0.16) 6px 7px
+    ),
+    linear-gradient(180deg, #104e6f 0 16%, #f3efe2 16% 82%, #0c3a50 82% 100%);
+}
+
+.hero__stack--start span:nth-child(3) {
+  left: 34%;
+  width: 20%;
+  height: 47%;
+  bottom: 35%;
+  transform: rotate(4deg);
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0 5px,
+      rgba(80, 60, 36, 0.16) 5px 6px
+    ),
+    linear-gradient(90deg, #174d38 0 6%, #e9e4d4 6% 90%, #123f2d 90% 100%);
+}
+
+.hero__stack--start span:nth-child(4) {
+  left: 8%;
+  width: 22%;
+  height: 43%;
+  bottom: 36%;
+  transform: rotate(-4deg);
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0 5px,
+      rgba(255, 255, 255, 0.12) 5px 6px
+    ),
+    linear-gradient(90deg, #123f57 0 24%, #9fb9c6 24% 38%, #315e73 38% 100%);
+}
+
+/* right pile: two thick books with deep teal covers */
+.hero__stack--end span:nth-child(1) {
+  left: 12%;
+  width: 82%;
+  height: 44%;
+  bottom: 48%;
+  transform: rotate(-6deg);
+  z-index: 3;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0 7px,
+      rgba(90, 66, 42, 0.12) 7px 8px
+    ),
+    linear-gradient(180deg, #0e3b2e 0 52%, #f1ecdd 52% 90%, #0a2f24 90% 100%);
+}
+
+.hero__stack--end span:nth-child(2) {
+  left: 6%;
+  width: 86%;
+  height: 30%;
+  bottom: 10%;
+  transform: rotate(1.5deg);
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0 6px,
+      rgba(90, 66, 42, 0.14) 6px 7px
+    ),
+    linear-gradient(180deg, #104e6f 0 18%, #f4f0e4 18% 84%, #0d3f57 84% 100%);
+}
+
+.hero__stack--end span:nth-child(3),
+.hero__stack--end span:nth-child(4) {
+  display: none;
+}
+
+/* a pair of round eyeglasses resting by the right-hand stack */
+.hero__glasses {
+  position: absolute;
+  left: 82.4%;
+  top: 73.8%;
+  width: 5.1%;
+  height: 8%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.8;
+  filter: blur(1.6px) drop-shadow(0 0 6px rgba(230, 248, 255, 0.6));
+  background:
+    radial-gradient(
+      circle at 30% 46%,
+      rgba(255, 255, 255, 0) 0 30%,
+      rgba(255, 255, 255, 0.85) 32% 38%,
+      rgba(169, 228, 247, 0.55) 40% 48%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    radial-gradient(
+      circle at 72% 54%,
+      rgba(255, 255, 255, 0) 0 30%,
+      rgba(255, 255, 255, 0.85) 32% 38%,
+      rgba(169, 228, 247, 0.55) 40% 48%,
+      rgba(255, 255, 255, 0) 50%
+    );
+}
+
+/* overlay: copy, arrows, timeline */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  padding-bottom: clamp(24px, 5.43vh, 50px);
+}
+
+.hero__controls {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 26px);
+  padding-inline: clamp(12px, 4vw, 48px);
+}
+
+.hero__arrow {
+  pointer-events: auto;
+  flex: none;
+  width: clamp(48px, 4.2vw, 56px);
+  height: clamp(48px, 4.2vw, 56px);
+  margin-top: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(30, 126, 160, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ice-800);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(11, 42, 61, 0.1);
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.hero__arrow svg {
+  width: 23px;
+  height: 23px;
+}
+
+.hero__arrow:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 16px 34px rgba(30, 126, 160, 0.24);
+  background: #fff;
+}
+
+.hero__arrow:active {
+  transform: scale(0.96);
+}
+
+/* arrows sit at a fixed distance from the stage centre on desktop */
+@media (min-width: 768px) {
+  .hero__arrow {
+    position: absolute;
+    top: 6px;
+    margin-top: 0;
+  }
+
+  .hero__arrow--left {
+    left: calc(50% - 226px);
+    translate: -50% 0;
+  }
+
+  .hero__arrow--right {
+    right: calc(50% - 226px);
+    translate: 50% 0;
+  }
+}
+
+.hero__copy {
+  pointer-events: auto;
+  text-align: center;
+  max-width: min(640px, 78vw);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(38px, 3.55vw, 58px);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -0.8px;
+  transform: translateX(4px);
+  color: transparent;
+  background: linear-gradient(180deg, #1e7ea0 0%, #104e6f 58%, #0b2a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 8px 22px rgba(30, 126, 160, 0.22));
+}
+
+.hero__subtitle {
+  margin: 3px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(16px, 1.45vw, 22px);
+  font-weight: 500;
+  color: #34505f;
+}
+
+.hero__divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(30, 126, 160, 0.28);
+}
+
+.hero__desc {
+  margin: 2px 0 0;
+  font-size: clamp(15px, 1.55vw, 20px);
+  color: #5d7583;
+}
+
+.hero__cta {
+  pointer-events: auto;
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 13px 32px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #1e7ea0 0%, #0b2a3d 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow:
+    0 12px 24px rgba(11, 42, 61, 0.18),
+    0 0 0 7px rgba(77, 182, 214, 0.08);
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s ease;
+}
+
+.hero__cta svg {
+  width: 17px;
+  height: 17px;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px rgba(11, 42, 61, 0.32),
+    0 0 0 8px rgba(77, 182, 214, 0.12);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+}
+
+/* decorative timeline (reference image) — years read left→right */
+.hero__timeline {
+  position: relative;
+  list-style: none;
+  width: min(822px, 90vw);
+  height: 30px;
+  margin: clamp(22px, 4vh, 40px) auto 0;
+  padding: 0;
+}
+
+.hero__timeline::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 78, 111, 0.26) 8%,
+    rgba(16, 78, 111, 0.26) 92%,
+    transparent
+  );
+}
+
+.hero__timeline::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  inset-inline: 0;
+  height: 9px;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(30, 126, 160, 0.5) 1.5px,
+    transparent 1.9px
+  );
+  background-size: 58px 9px;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+
+.hero__timeline li {
+  position: absolute;
+  left: calc(var(--p, 0) * 100%);
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #476270;
+}
+
+.hero__timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a9e4f7;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero__timeline li.is-active .hero__timeline-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: -3px;
+  background: var(--ice-800);
+  box-shadow:
+    0 0 0 5px rgba(77, 182, 214, 0.18),
+    0 0 18px rgba(30, 126, 160, 0.55);
+}
+
+.hero__timeline-year {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.hero__timeline li.is-active .hero__timeline-year {
+  color: var(--ice-900);
+  font-weight: 800;
+  font-size: 16.5px;
+}
+
+/* ================================================================
+   Hero responsive — same breakpoints as the reference build
+   ================================================================ */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__overlay {
+    padding-bottom: clamp(98px, 13vh, 130px);
+  }
+
+  .hero__controls {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  .hero__arrow {
+    width: 42px;
+    height: 42px;
+    margin-top: 12px;
+  }
+
+  .hero__arrow svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hero__title {
+    font-size: clamp(34px, 9.5vw, 44px);
+    letter-spacing: -0.6px;
+  }
+
+  .hero__subtitle {
+    gap: 9px;
+    font-size: 14.5px;
+  }
+
+  .hero__desc {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .hero__cta {
+    margin-top: 13px;
+    padding: 11px 24px;
+    font-size: 14px;
+  }
+
+  .hero__timeline {
+    margin-top: clamp(16px, 3vh, 26px);
+  }
+
+  .hero__timeline::after {
+    background-size: 34px 9px;
+  }
+
+  .hero__timeline li {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .hero__timeline li.is-active .hero__timeline-year {
+    font-size: 13.5px;
+  }
+
+  .hero__stack {
+    width: 180px;
+    height: 150px;
+    opacity: 0.5;
+    filter: blur(5px);
+    bottom: 60px;
+  }
+
+  .hero__stack--start {
+    left: -44px;
+  }
+
+  .hero__stack--end {
+    right: -50px;
+    bottom: 70px;
+    width: 200px;
+    height: 160px;
+  }
+
+  .hero__glasses {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero__subtitle {
+    gap: 7px;
+  }
+}
+
+/* ================================================================
+   Reduced motion (spec §2.5 / §22)
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

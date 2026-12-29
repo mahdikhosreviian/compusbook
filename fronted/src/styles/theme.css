@@ -1,0 +1,698 @@
+/* ================================================================
+   CampusBook — cosmic themes
+   The light interface stays on the original Arctic Ice palette.
+   Both themes share the standalone cosmic backdrop: dark keeps it
+   crisp, while light uses a soft pastel treatment for readability.
+   Dark mode also adds targeted surface, text and control overrides
+   for the legacy UI.
+   ================================================================ */
+
+/* ---------------- theme switch ---------------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ice-900);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.24s var(--ease-out);
+}
+
+.theme-toggle:hover {
+  background: #fff;
+  border-color: var(--line-ice);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle__icon {
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.theme-toggle:hover .theme-toggle__icon {
+  transform: rotate(-16deg) scale(1.06);
+}
+
+.header-theme-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.theme-toggle--panel {
+  gap: 9px;
+}
+
+.mobile-drawer__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .header-theme-toggle {
+    display: none;
+  }
+}
+
+/* ---------------- cosmic backdrop ---------------- */
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 76% 27%, #f2edff 0, transparent 38%),
+    radial-gradient(ellipse at 8% 45%, #edf4ff 0, transparent 40%),
+    #f7fcff;
+  color: var(--ink);
+}
+
+[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/assets/cosmic-texture.jpg") center top / cover no-repeat;
+  opacity: 0.28;
+  filter: brightness(1.88) saturate(0.7) contrast(0.88) blur(8px);
+  transform: scale(1.03);
+  transform-origin: center;
+  animation: cosmic-drift 36s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, rgba(79, 111, 190, 0.5) 40%, transparent 60%),
+    radial-gradient(1px 1px at 67% 35%, rgba(124, 86, 190, 0.45) 40%, transparent 60%),
+    radial-gradient(1.6px 1.6px at 83% 72%, rgba(63, 115, 170, 0.42) 40%, transparent 60%),
+    radial-gradient(1px 1px at 32% 80%, rgba(104, 87, 180, 0.38) 40%, transparent 60%);
+  background-size: 280px 230px;
+  opacity: 0.45;
+  animation: cosmic-stars 15s linear infinite;
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 76% 27%, #24116a 0, transparent 35%),
+    radial-gradient(ellipse at 8% 45%, #111d64 0, transparent 38%),
+    #05071c;
+  color: var(--ink);
+}
+
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 25, 0.2), rgba(4, 6, 25, 0.88)),
+    url("/assets/cosmic-texture.jpg") center top / cover no-repeat;
+  opacity: 0.43;
+  animation: cosmic-drift 36s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, #fff 40%, transparent 60%),
+    radial-gradient(1px 1px at 67% 35%, #b6aaff 40%, transparent 60%),
+    radial-gradient(2px 2px at 83% 72%, #fff 40%, transparent 60%),
+    radial-gradient(1px 1px at 32% 80%, #9c82ff 40%, transparent 60%);
+  background-size: 280px 230px;
+  opacity: 0.6;
+  animation: cosmic-stars 15s linear infinite;
+}
+
+@keyframes cosmic-drift {
+  to {
+    background-position: 8% 20%;
+  }
+}
+
+@keyframes cosmic-stars {
+  to {
+    background-position: 0 230px;
+  }
+}
+
+/* ---------------- dark palette ---------------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0a1120;
+  --paper-soft: #0d1628;
+  --paper-tint: #101c31;
+  --ink: #eaf6fd;
+  --ink-soft: #c7d9e6;
+  --ink-mute: #9aafc0;
+  --ink-faint: #7b91a3;
+  --line: rgba(169, 228, 247, 0.13);
+  --line-strong: rgba(169, 228, 247, 0.24);
+  --line-ice: rgba(77, 182, 214, 0.42);
+
+  --surface: #0b1424;
+  --surface-2: #0e1a2d;
+  --surface-3: rgba(169, 228, 247, 0.08);
+  --glass: rgba(8, 16, 31, 0.76);
+  --glass-strong: rgba(8, 15, 29, 0.95);
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-lift: 0 24px 60px rgba(0, 0, 0, 0.46);
+  --shadow-ice: 0 16px 42px rgba(77, 182, 214, 0.18);
+  --shadow-emerald: 0 18px 46px rgba(0, 0, 0, 0.42);
+
+  /* the Ice scale doubles as text colour across the legacy CSS */
+  --ice-950: #f5fcff;
+  --ice-900: #e9f7fe;
+  --ice-800: #d4eff9;
+  --ice-700: #b8e8f6;
+  --ice-600: #8adcf0;
+  --ice-500: #55c2df;
+  --ice-300: #a9e4f7;
+  --ice-100: #14435a;
+  --ice-50: #0e1c2e;
+
+  --emerald-700: #9fe3c6;
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(77, 182, 214, 0.36);
+  color: #fff;
+}
+
+/* ---------------- page shells ---------------- */
+
+[data-theme="dark"] .home {
+  background: transparent;
+}
+
+[data-theme="dark"] .section--tint {
+  background: linear-gradient(180deg, rgba(13, 26, 45, 0.7), rgba(8, 15, 29, 0.35));
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .home-stats {
+  background: var(--line);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .home-stat {
+  background: rgba(9, 18, 34, 0.84);
+}
+
+[data-theme="dark"] .home-section + .home-section {
+  border-color: var(--line);
+}
+
+/* ---------------- hero ---------------- */
+
+[data-theme="light"] .home {
+  background: transparent;
+}
+
+[data-theme="light"] .hero {
+  background:
+    radial-gradient(46% 38% at 50% 34%, rgba(255, 255, 255, 0.42) 0%, transparent 76%),
+    radial-gradient(54% 38% at 50% 64%, rgba(169, 228, 247, 0.18) 0%, transparent 74%);
+}
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(46% 38% at 50% 34%, rgba(76, 50, 160, 0.22) 0%, transparent 76%),
+    radial-gradient(54% 38% at 50% 64%, rgba(30, 126, 160, 0.18) 0%, transparent 74%);
+}
+
+[data-theme="dark"] .hero__title {
+  background: linear-gradient(180deg, #eafaff 0%, #a9e4f7 52%, #5eb6d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 8px 26px rgba(77, 182, 214, 0.25));
+}
+
+[data-theme="dark"] .hero__subtitle {
+  color: rgba(214, 240, 250, 0.82);
+}
+
+[data-theme="dark"] .hero__divider {
+  background: rgba(169, 228, 247, 0.32);
+}
+
+[data-theme="dark"] .hero__desc {
+  color: rgba(214, 240, 250, 0.66);
+}
+
+[data-theme="dark"] .hero__arrow {
+  border-color: rgba(169, 228, 247, 0.22);
+  background: rgba(10, 22, 42, 0.74);
+  color: var(--ice-700);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="dark"] .hero__arrow:hover {
+  background: rgba(18, 36, 64, 0.92);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .hero__timeline::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 228, 247, 0.24) 8%,
+    rgba(169, 228, 247, 0.24) 92%,
+    transparent
+  );
+}
+
+[data-theme="dark"] .hero__timeline::after {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(169, 228, 247, 0.4) 1.5px,
+    transparent 1.9px
+  );
+}
+
+[data-theme="dark"] .hero__timeline li {
+  color: rgba(214, 240, 250, 0.56);
+}
+
+[data-theme="dark"] .hero__timeline-dot {
+  background: rgba(169, 228, 247, 0.45);
+}
+
+[data-theme="dark"] .hero__timeline li.is-active .hero__timeline-dot {
+  background: var(--ice-500);
+}
+
+[data-theme="dark"] .hero__timeline li.is-active .hero__timeline-year {
+  color: var(--ice-900);
+}
+
+/* ---------------- header, menus, navigation ---------------- */
+
+[data-theme="dark"] .site-header {
+  background: rgba(6, 12, 26, 0.82);
+  border-bottom-color: rgba(169, 228, 247, 0.1);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(6, 12, 26, 0.94);
+  border-bottom-color: rgba(169, 228, 247, 0.14);
+}
+
+[data-theme="dark"] .header-search {
+  background: rgba(12, 23, 43, 0.72);
+  color: var(--ink-mute);
+}
+
+[data-theme="dark"] .header-search:focus-within {
+  background: rgba(16, 30, 54, 0.94);
+  border-color: var(--line-ice);
+  box-shadow: 0 0 0 4px rgba(77, 182, 214, 0.12);
+}
+
+[data-theme="dark"] .header-search kbd {
+  background: var(--surface-3);
+}
+
+[data-theme="dark"] .lang-toggle {
+  background: rgba(12, 23, 43, 0.62);
+  color: var(--ice-900);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .lang-toggle:hover {
+  background: rgba(21, 39, 68, 0.85);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: rgba(12, 23, 43, 0.62);
+  border-color: var(--line);
+  color: var(--ice-900);
+  box-shadow: 0 6px 20px rgba(2, 6, 18, 0.25);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(21, 39, 68, 0.85);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .account-menu {
+  background: rgba(8, 15, 29, 0.98);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .account-menu .is-danger {
+  color: #ff9f8f;
+}
+
+[data-theme="dark"] .drawer-backdrop {
+  background: rgba(2, 5, 14, 0.66);
+}
+
+[data-theme="dark"] .mobile-drawer {
+  background: #081120;
+  border-color: var(--line);
+  box-shadow: 30px 0 80px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .bottom-nav {
+  background: rgba(8, 15, 29, 0.94);
+  border-top-color: var(--line);
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .bottom-nav__item--sell svg {
+  background: linear-gradient(145deg, #1e7ea0, #0b2a3d);
+}
+
+/* ---------------- shared controls ---------------- */
+
+[data-theme="dark"] .skip-link {
+  background: linear-gradient(135deg, #176e8f, #0b2a3d);
+}
+
+[data-theme="dark"] .btn--secondary {
+  background: rgba(13, 25, 45, 0.8);
+  border-color: var(--line-strong);
+  color: var(--ice-900);
+}
+
+[data-theme="dark"] .btn--secondary:hover:not(:disabled) {
+  background: rgba(20, 37, 63, 0.95);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .icon-button {
+  background: rgba(13, 25, 45, 0.8);
+  border-color: var(--line);
+  color: var(--ice-900);
+}
+
+[data-theme="dark"] .icon-button:hover {
+  background: var(--surface-2);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .field__input {
+  background: rgba(11, 22, 40, 0.82);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .field__input:focus {
+  background: rgba(14, 28, 50, 0.94);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .checkbox__box {
+  background: rgba(11, 22, 40, 0.82);
+  border-color: var(--line-strong);
+}
+
+[data-theme="dark"] .checkbox__input:checked + .checkbox__box {
+  background: #176e8f;
+  border-color: #176e8f;
+}
+
+[data-theme="dark"] .badge--dark {
+  background: rgba(77, 182, 214, 0.18);
+  color: var(--ice-800);
+}
+
+[data-theme="dark"] .pagination__arrow {
+  background: rgba(13, 25, 45, 0.8);
+}
+
+[data-theme="dark"] .pagination__arrow:hover:not(:disabled) {
+  background: rgba(20, 37, 63, 0.95);
+}
+
+[data-theme="dark"] .pagination__page.is-active {
+  border-color: #176e8f;
+  background: #176e8f;
+  color: #fff;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    100deg,
+    rgba(169, 228, 247, 0.06) 20%,
+    rgba(169, 228, 247, 0.14) 40%,
+    rgba(169, 228, 247, 0.06) 60%
+  );
+  background-size: 240% 100%;
+}
+
+[data-theme="dark"] .notice__icon {
+  background: rgba(169, 228, 247, 0.06);
+}
+
+[data-theme="dark"] .modal {
+  background: #0a1424;
+  border-color: var(--line);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.56);
+}
+
+/* ---------------- cards and storefront ---------------- */
+
+[data-theme="dark"] .book-card,
+[data-theme="dark"] .listing-card,
+[data-theme="dark"] .listing-row,
+[data-theme="dark"] .filter-panel,
+[data-theme="dark"] .field-card,
+[data-theme="dark"] .unavailable-card,
+[data-theme="dark"] .detail-meta,
+[data-theme="dark"] .edition-row,
+[data-theme="dark"] .seller-row,
+[data-theme="dark"] .buy-panel,
+[data-theme="dark"] .cart-line,
+[data-theme="dark"] .summary-card,
+[data-theme="dark"] .checkout-card,
+[data-theme="dark"] .result-order {
+  background: rgba(10, 20, 37, 0.78);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .book-card__cover-wrap {
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(77, 182, 214, 0.14), transparent 70%),
+    linear-gradient(160deg, #0d1a2d, #0a1526);
+}
+
+[data-theme="dark"] .detail-cover {
+  background: linear-gradient(160deg, #0d1a2d, #0a1526);
+}
+
+[data-theme="dark"] .book-card__fav,
+[data-theme="dark"] .listing-card__fav {
+  background: rgba(13, 25, 45, 0.9);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .book-card__fav.is-saved,
+[data-theme="dark"] .listing-card__fav.is-saved {
+  background: rgba(28, 20, 30, 0.92);
+}
+
+[data-theme="dark"] .edition-row:hover,
+[data-theme="dark"] .edition-row.is-selected {
+  background: rgba(77, 182, 214, 0.1);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .search-sort select {
+  background: rgba(11, 22, 40, 0.9);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .checkout-step__num {
+  background: rgba(13, 25, 45, 0.9);
+  border-color: var(--line-strong);
+}
+
+[data-theme="dark"] .checkout-step.is-active .checkout-step__num {
+  background: linear-gradient(135deg, #1e7ea0, #104e6f);
+  border-color: #1e7ea0;
+  color: #fff;
+}
+
+[data-theme="dark"] .stepper__item {
+  background: rgba(13, 25, 45, 0.8);
+}
+
+[data-theme="dark"] .stepper__item.is-active {
+  background: linear-gradient(135deg, #1e7ea0, #104e6f);
+  border-color: #1e7ea0;
+  color: #fff;
+}
+
+[data-theme="dark"] .stepper__num {
+  background: rgba(169, 228, 247, 0.1);
+}
+
+/* ---------------- overlays ---------------- */
+
+[data-theme="dark"] .search-overlay__panel {
+  background: rgba(8, 15, 29, 0.98);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .search-chip {
+  background: rgba(13, 25, 45, 0.9);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .search-chip:hover {
+  background: rgba(20, 37, 63, 0.95);
+  color: var(--ice-700);
+}
+
+[data-theme="dark"] .search-overlay__hint kbd {
+  background: rgba(13, 25, 45, 0.9);
+}
+
+/* ---------------- account, admin, support ---------------- */
+
+[data-theme="dark"] .auth-shell {
+  background: #0a1424;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .auth-tabs button.is-active {
+  background: rgba(13, 25, 45, 0.95);
+}
+
+[data-theme="dark"] .account-nav,
+[data-theme="dark"] .account-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .verify-status,
+[data-theme="dark"] .notification-item,
+[data-theme="dark"] .request-form-card,
+[data-theme="dark"] .request-card,
+[data-theme="dark"] .seller-stat,
+[data-theme="dark"] .seller-listing,
+[data-theme="dark"] .form-card,
+[data-theme="dark"] .edition-result,
+[data-theme="dark"] .support-card,
+[data-theme="dark"] .admin-nav,
+[data-theme="dark"] .admin-panel,
+[data-theme="dark"] .admin-dashboard-block {
+  background: rgba(10, 20, 37, 0.78);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .orders-tabs button.is-active,
+[data-theme="dark"] .catalog-tabs button.is-active {
+  background: rgba(13, 25, 45, 0.95);
+}
+
+[data-theme="dark"] .order-timeline__dot {
+  background: #0d1a2e;
+  border-color: var(--line-strong);
+}
+
+[data-theme="dark"] .notification-item.is-unread {
+  background: rgba(77, 182, 214, 0.12);
+  border-color: var(--line-ice);
+}
+
+[data-theme="dark"] .status-strip--verified {
+  background: rgba(46, 125, 91, 0.14);
+}
+
+[data-theme="dark"] .status-strip--pending {
+  background: rgba(212, 152, 38, 0.12);
+}
+
+[data-theme="dark"] .status-strip--rejected {
+  background: rgba(179, 57, 42, 0.12);
+}
+
+[data-theme="dark"] .verify-status--pending .verify-status__icon,
+[data-theme="dark"] .notice--warning .notice__icon,
+[data-theme="dark"] .badge--warning {
+  color: #ffd98a;
+}
+
+[data-theme="dark"] .verify-status--rejected .verify-status__icon,
+[data-theme="dark"] .notice--danger .notice__icon,
+[data-theme="dark"] .badge--danger,
+[data-theme="dark"] .field__required,
+[data-theme="dark"] .field__message--error,
+[data-theme="dark"] .empty-state--error .empty-state__icon,
+[data-theme="dark"] .book-card__fav:hover,
+[data-theme="dark"] .book-card__fav.is-saved,
+[data-theme="dark"] .listing-card__fav:hover,
+[data-theme="dark"] .listing-card__fav.is-saved,
+[data-theme="dark"] .cart-line__remove {
+  color: #ff9f8f;
+}
+
+[data-theme="dark"] .verify-status--done .verify-status__icon,
+[data-theme="dark"] .checkout-result__icon {
+  color: var(--emerald-300);
+}
+
+/* ---------------- responsive surfaces ---------------- */
+
+@media (max-width: 900px) {
+  [data-theme="dark"] .filter-panel {
+    background: #081120;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-theme="dark"] body {
+    background: #05071c;
+  }
+
+  [data-theme="dark"] .search-overlay {
+    background: #081120;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-theme="dark"] .mobile-drawer {
+    background: #081120;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] body::before,
+  [data-theme="dark"] body::after {
+    animation: none;
+  }
+
+  .theme-toggle__icon {
+    transition: none;
+  }
+}

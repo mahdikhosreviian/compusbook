@@ -1,0 +1,4 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+export async function api<T>(path:string, init:RequestInit={}):Promise<T>{const token=localStorage.getItem('cb_access'); const res=await fetch(`${API_BASE}${path}`,{...init,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{ } ),...init.headers}}); if(!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`); return res.status===204?undefined as T:res.json();}
+// Endpoint mapping must be verified against the existing Django/DRF backend before production wiring.
+export const endpoints={catalog:'/books/',categories:'/categories/',orders:'/orders/',profile:'/users/me/',listings:'/listings/'};

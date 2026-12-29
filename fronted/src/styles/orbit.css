@@ -1,0 +1,472 @@
+/* ================================================================
+   Orbit stage — CSS/WebP implementation of the reference orbs.
+   The artwork in /public/assets is used unchanged; the layered
+   glass, liquid, galaxy, circuit and sweep effects follow the
+   standalone hero that shipped with the project.
+   ================================================================ */
+
+.orbit-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style;
+}
+
+/* the thin Arctic Ice orbit ring */
+.orbit-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 1.6px solid rgba(77, 182, 214, 0.68);
+  box-shadow:
+    0 0 26px rgba(30, 126, 160, 0.32),
+    inset 0 0 24px rgba(169, 228, 247, 0.3);
+  opacity: 0.95;
+  will-change: transform, width, height;
+}
+
+.orbit-ring::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(169, 228, 247, 0.28);
+  filter: blur(2px);
+}
+
+/* luminous pool under the active orb */
+.orbit-pool {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 1.4px solid rgba(230, 248, 255, 0.98);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(230, 248, 255, 0.95) 0%,
+    rgba(169, 228, 247, 0.72) 46%,
+    rgba(77, 182, 214, 0.3) 64%,
+    rgba(30, 126, 160, 0) 82%
+  );
+  box-shadow:
+    0 0 18px 4px rgba(120, 210, 235, 0.55),
+    0 0 60px 22px rgba(77, 182, 214, 0.28),
+    inset 0 0 16px rgba(240, 252, 255, 0.9);
+  opacity: 1;
+  will-change: transform;
+}
+
+/* soft floor reflection under every inactive orb */
+.orbit-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 42, 61, 0.32) 0%,
+    rgba(11, 42, 61, 0.16) 48%,
+    rgba(11, 42, 61, 0) 76%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  will-change: transform, width, height, opacity;
+}
+
+.orbit-shadow.physics {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(122, 68, 132, 0.42) 0%,
+    rgba(122, 68, 132, 0.21) 48%,
+    rgba(122, 68, 132, 0) 76%
+  );
+}
+
+.orbit-shadow.computer {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(58, 84, 148, 0.42) 0%,
+    rgba(58, 84, 148, 0.21) 48%,
+    rgba(58, 84, 148, 0) 76%
+  );
+}
+
+.orbit-shadow.chemistry {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(92, 158, 230, 0.4) 0%,
+    rgba(92, 158, 230, 0.18) 46%,
+    rgba(92, 158, 230, 0) 74%
+  );
+}
+
+.orbit-bead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #d4f4ff 38%,
+    #4db6d6 74%,
+    rgba(16, 78, 111, 0.65) 100%
+  );
+  box-shadow: 0 0 8px rgba(169, 228, 247, 0.7);
+  will-change: transform;
+}
+
+.orbit-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(169, 228, 247, 0.55) 34%,
+    rgba(77, 182, 214, 0) 72%
+  );
+  will-change: transform, opacity;
+}
+
+/* ---- the glass orbs ------------------------------------------- */
+
+.orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.orb.active {
+  filter: drop-shadow(0 0 22px rgba(77, 182, 214, 0.5));
+}
+
+.orb .ly {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  display: block;
+  background: var(--img) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.orb .inner {
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    #000 var(--m1, 74%),
+    transparent var(--m2, 90%)
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    #000 var(--m1, 74%),
+    transparent var(--m2, 90%)
+  );
+}
+
+/* chemistry: liquid slosh, fountain splash, rising bubbles */
+.orb--chem .liq {
+  -webkit-mask-image: var(--mliq);
+  mask-image: var(--mliq);
+  filter: url(#orb-liq);
+  transform-origin: var(--oliq);
+  animation: orb-slosh 4.5s ease-in-out infinite alternate;
+}
+
+.orb--chem .spl {
+  -webkit-mask-image: var(--mspl);
+  mask-image: var(--mspl);
+  filter: url(#orb-liq);
+  transform-origin: var(--ospl);
+  animation: orb-splash 3s ease-in-out infinite alternate;
+}
+
+.orb--chem .inner {
+  filter: url(#orb-liq2);
+}
+
+.orb--chem .gl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at 50% 66%,
+    rgba(90, 210, 255, 0.55),
+    transparent 52%
+  );
+  animation: orb-pulse 3s ease-in-out infinite alternate;
+}
+
+.orb .bb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb .bb i {
+  position: absolute;
+  left: var(--x);
+  width: var(--s);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fff,
+    rgba(150, 225, 255, 0.55) 55%,
+    transparent 72%
+  );
+  animation: orb-rise var(--d) linear infinite;
+  animation-delay: var(--dl);
+}
+
+/* physics: extra accretion-disk shine over the galaxy artwork */
+.orb--galaxy .inner {
+  --m1: 80%;
+  --m2: 94%;
+  filter: url(#orb-swirl);
+  transform-origin: var(--bh);
+  animation: orb-gal 12s ease-in-out infinite alternate;
+}
+
+.orb--galaxy .disk {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: 92%;
+  height: 92%;
+  transform: translate(-50%, -50%) rotate(-24deg) scaleY(0.42);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.orb--galaxy .disk i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    rgba(255, 170, 90, 0) 0deg,
+    rgba(255, 170, 90, 0.55) 70deg,
+    rgba(190, 110, 255, 0) 144deg,
+    rgba(190, 110, 255, 0.5) 252deg,
+    rgba(255, 170, 90, 0) 360deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 26%,
+    #000 36%,
+    transparent 62%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 26%,
+    #000 36%,
+    transparent 62%
+  );
+  animation: orb-spin 6s linear infinite;
+}
+
+.orb--gear .inner {
+  --m1: 84%;
+  --m2: 96%;
+  animation: orb-spin 38s linear infinite;
+}
+
+.orb--hex .inner {
+  --m1: 66%;
+  --m2: 88%;
+  animation: orb-spin 26s linear infinite;
+}
+
+.orb--chip .inner {
+  --m1: 78%;
+  --m2: 94%;
+  animation: orb-glow 2.2s ease-in-out infinite alternate;
+}
+
+.orb--bust .inner {
+  --m1: 78%;
+  --m2: 94%;
+  animation: orb-breath 5s ease-in-out infinite alternate;
+}
+
+.orb--book .inner {
+  --m1: 78%;
+  --m2: 94%;
+  filter: url(#orb-soft);
+  animation: orb-breath 6s ease-in-out infinite alternate;
+}
+
+/* computer: electric rings travelling over the board traces */
+.orb .tr {
+  background: none;
+  -webkit-mask: var(--tr) center / 100% 100% no-repeat;
+  mask: var(--tr) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+
+.orb .tr i {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 170%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    transparent 56%,
+    rgba(255, 240, 190, 1) 65%,
+    rgba(110, 235, 255, 0.9) 71%,
+    transparent 80%
+  );
+  animation: orb-ring 3.6s linear infinite;
+  animation-delay: var(--dl);
+}
+
+.orb .tr b {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    115deg,
+    transparent 44%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 56%
+  );
+  animation: orb-sweep 2.6s linear infinite;
+}
+
+.orb .sw {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.orb .sw::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    var(--sw, rgba(255, 255, 255, 0.25)) 50%,
+    transparent 58%
+  );
+  animation: orb-sweep 3.8s linear infinite;
+}
+
+.orb--chip .sw {
+  --sw: rgba(120, 225, 255, 0.55);
+}
+
+@keyframes orb-slosh {
+  from {
+    transform: rotate(-3deg) translateX(-2%) skewX(-3deg);
+  }
+  to {
+    transform: rotate(3deg) translateX(2%) scale(1.02) skewX(3deg);
+  }
+}
+
+@keyframes orb-splash {
+  from {
+    transform: translate(-1.2%, 0.8%) rotate(-3deg);
+  }
+  to {
+    transform: translate(1.2%, -1.2%) rotate(3deg);
+  }
+}
+
+@keyframes orb-pulse {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes orb-rise {
+  0% {
+    bottom: 20%;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    bottom: 49%;
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes orb-gal {
+  from {
+    transform: rotate(-6deg) scale(1);
+  }
+  to {
+    transform: rotate(6deg) scale(1.05);
+  }
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-glow {
+  from {
+    filter: brightness(1) saturate(1);
+  }
+  to {
+    filter: brightness(1.4) saturate(1.35);
+  }
+}
+
+@keyframes orb-breath {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03) translateY(-0.8%);
+  }
+}
+
+@keyframes orb-sweep {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-stage .ly,
+  .orbit-stage .bb i,
+  .orbit-stage .sw::after,
+  .orbit-stage .disk i,
+  .orbit-stage .gl,
+  .orbit-stage .tr i,
+  .orbit-stage .tr b {
+    animation: none !important;
+  }
+}
