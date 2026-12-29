@@ -1,0 +1,74 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.Python
+
+# Django
+db.sqlite3
+test-db.sqlite3
+*.sqlite3
+media/
+private-media/
+test-media/
+test-private-media/
+staticfiles/
+test-static/
+local_settings.py
+
+# Tests, linters and coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Logs and generated diagnostics
+*.log
+logs/
+docs/spectacular.log
+
+# Packaging and release artifacts
+build/
+dist/
+*.egg-info/
+*.zip
+*.zip.sha256
+node_modules/
+
+# Large design references, QA screenshots and prompt notes (not app source)
+**/qa-screenshots/
+**/reference/
+**/DESIGN-REFERENCE.png
+**/OPENCODE-INSTRUCTIONS.md
+**/PROMPT-TO-PASTE.txt
+fronted/CampusBook*.html
+fronted/ChatGPT*
+fronted/*.txt
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker local overrides
+docker-compose.override.yml
+
+# One-off notes/prompt files
+/CampusBook_Master_Backend_Prompt.txt
+/Deploy.txt

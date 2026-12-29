@@ -1,0 +1,67 @@
+from django.urls import path
+
+from .views import (
+    AdminDiscrepancyDetailView,
+    AdminDiscrepancyListView,
+    AdminDiscrepancyStatusView,
+    AdminExternalTransactionListView,
+    AdminReconciliationBatchDetailView,
+    AdminReconciliationBatchListCreateView,
+    AdminReconciliationCSVImportView,
+    AdminReconciliationDryRunView,
+    AdminReconciliationImportView,
+    AdminReconciliationRunView,
+)
+
+urlpatterns = [
+    path(
+        "admin/reconciliation-batches/",
+        AdminReconciliationBatchListCreateView.as_view(),
+        name="admin-reconciliation-batches",
+    ),
+    path(
+        "admin/reconciliation-batches/dry-run/",
+        AdminReconciliationDryRunView.as_view(),
+        name="admin-reconciliation-dry-run",
+    ),
+    path(
+        "admin/reconciliation-batches/<uuid:pk>/",
+        AdminReconciliationBatchDetailView.as_view(),
+        name="admin-reconciliation-batch-detail",
+    ),
+    path(
+        "admin/reconciliation-batches/<uuid:pk>/import/",
+        AdminReconciliationImportView.as_view(),
+        name="admin-reconciliation-import",
+    ),
+    path(
+        "admin/reconciliation-batches/<uuid:pk>/import-csv/",
+        AdminReconciliationCSVImportView.as_view(),
+        name="admin-reconciliation-import-csv",
+    ),
+    path(
+        "admin/reconciliation-batches/<uuid:pk>/run/",
+        AdminReconciliationRunView.as_view(),
+        name="admin-reconciliation-run",
+    ),
+    path(
+        "admin/discrepancies/",
+        AdminDiscrepancyListView.as_view(),
+        name="admin-discrepancies",
+    ),
+    path(
+        "admin/discrepancies/<uuid:pk>/",
+        AdminDiscrepancyDetailView.as_view(),
+        name="admin-discrepancy-detail",
+    ),
+    path(
+        "admin/discrepancies/<uuid:pk>/status/",
+        AdminDiscrepancyStatusView.as_view(),
+        name="admin-discrepancy-status",
+    ),
+    path(
+        "admin/external-transactions/",
+        AdminExternalTransactionListView.as_view(),
+        name="admin-external-transactions",
+    ),
+]

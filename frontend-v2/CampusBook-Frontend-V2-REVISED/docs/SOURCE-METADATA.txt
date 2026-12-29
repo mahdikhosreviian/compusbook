@@ -1,0 +1,7 @@
+Source metadata
+
+Frontend ZIP audited: CampusBook-Frontend-V2-COMPLETE-OpenCode.zip
+Backend snapshot: CampusBook_Backend_Source_CB12.zip
+Backend snapshot SHA-256: 8ebf37a9c4b4e44fe63116f1caac0bab4a94c899da16795d4608cf1b78c8d725
+Spec version: CampusBook_Frontend_Design_Specification_v1.txt (2026-12-07, 25 sections)
+Build/browser tests in this environment: NOT RUN

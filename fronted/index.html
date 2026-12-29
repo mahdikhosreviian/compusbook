@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b2a3d" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var key = "campusbook.theme.v1";
+          var stored = window.localStorage.getItem(key);
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#06091f" : "#0b2a3d");
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CampusBook | بازار آنلاین کتاب دانشگاهی</title>
+    <meta
+      name="description"
+      content="CampusBook؛ بازار آنلاین کتاب دست‌دوم دانشجویی با تمرکز بر دانشگاه بوعلی‌سینا."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CampusBook" />
+    <meta property="og:title" content="CampusBook | بازار آنلاین کتاب دانشگاهی" />
+    <meta
+      property="og:description"
+      content="CampusBook؛ بازار آنلاین کتاب دست‌دوم دانشجویی با تمرکز بر دانشگاه بوعلی‌سینا."
+    />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CampusBook | بازار آنلاین کتاب دانشگاهی" />
+    <meta
+      name="twitter:description"
+      content="CampusBook؛ بازار آنلاین کتاب دست‌دوم دانشجویی با تمرکز بر دانشگاه بوعلی‌سینا."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

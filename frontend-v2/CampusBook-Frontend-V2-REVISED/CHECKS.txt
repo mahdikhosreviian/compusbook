@@ -1,0 +1,7 @@
+CampusBook Frontend V2 revised handoff
+- ZIP structure and source files inspected.
+- Seven standalone orbit image assets present, including newly generated orbit-statue.png.
+- Starter subject state separated from book-detail state.
+- This is NOT a completed frontend.
+- npm install/build/browser/E2E have NOT been run in this environment.
+- OpenCode must run and report all checks in the real project.

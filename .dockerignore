@@ -1,0 +1,27 @@
+# Keep local secrets, virtualenvs, databases and test artifacts out of the image.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.sqlite3
+db.sqlite3
+test-db.sqlite3
+media/
+private-media/
+test-media/
+test-private-media/
+staticfiles/
+test-static/
+*.log
+docs/spectacular.log
+.git/
+.github/
+.idea/
+.vscode/
+*.zip

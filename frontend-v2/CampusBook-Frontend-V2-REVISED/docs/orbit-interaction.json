@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-11T15:16:20.830Z",
+  "before": {
+    "active": "چرخ‌دنده",
+    "count": 1
+  },
+  "targetLabel": "هندسهٔ ریاضی",
+  "clickError": null,
+  "afterClick": {
+    "active": "هندسهٔ ریاضی",
+    "count": 1
+  },
+  "afterDrag": {
+    "active": "کتاب باز",
+    "count": 1,
+    "dragging": false
+  },
+  "errors": []
+}
